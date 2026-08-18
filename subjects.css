@@ -1,0 +1,47 @@
+/* subjects.css */
+.subjects-hero {
+  text-align: center;
+  padding: var(--space-3xl) 0;
+  background-color: var(--color-primary-light);
+}
+
+.filter-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: var(--space-xl) 0;
+}
+
+.filter-tab {
+  padding: 0.5rem 1.25rem;
+  border-radius: 20px;
+  background-color: var(--color-bg-card);
+  border: 1.5px solid var(--color-border);
+  cursor: pointer;
+  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  transition: all 0.2s;
+}
+
+.filter-tab.active,
+.filter-tab:hover {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.subject-category {
+  margin-bottom: var(--space-2xl);
+}
+
+.category-title {
+  border-left: 4px solid var(--color-accent);
+  padding-left: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.subject-card {
+  /* Extended from card */
+}

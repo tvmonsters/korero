@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects — KoreroAI</title>
+  <meta name="description" content="Browse our full catalogue of 30+ subjects across Years 9 to 13. Every subject is aligned with the NZ Curriculum and NCEA achievement standards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/subjects.css">
+  <link rel="stylesheet" href="css/cookie-banner.css">
+  <style>
+    .subjects-hero {
+      text-align: center;
+      padding: var(--space-4xl) 0 var(--space-2xl);
+    }
+    .subjects-hero h1 {
+      margin-bottom: var(--space-md);
+    }
+    .subjects-hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--color-text-secondary);
+      font-size: 1.125rem;
+    }
+    
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: center;
+      margin-bottom: var(--space-3xl);
+    }
+    .filter-tab {
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-lg);
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-tab:hover {
+      border-color: var(--color-primary-light);
+      color: var(--color-primary-dark);
+    }
+    .filter-tab.active {
+      background: var(--color-primary);
+      color: white;
+      border-color: var(--color-primary);
+    }
+
+    .subject-category {
+      margin-bottom: var(--space-4xl);
+    }
+    .category-title {
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--color-border);
+      color: var(--color-primary-dark);
+    }
+    .subject-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+    .subject-card:hover {
+      transform: translateY(-4px);
+    }
+    .subject-icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-md);
+    }
+    .subject-card h4 {
+      margin-bottom: var(--space-sm);
+    }
+    .subject-card p {
+      color: var(--color-text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: var(--space-md);
+      flex-grow: 1;
+    }
+    .subject-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--color-border);
+    }
+    .year-levels {
+      font-size: 0.875rem;
+      color: var(--color-text-light);
+      font-weight: 500;
+    }
+    .badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-free {
+      background: var(--color-success);
+      color: white;
+    }
+    .badge-pro {
+      background: var(--color-primary-light);
+      color: var(--color-primary-dark);
+    }
+    .badge-ultra {
+      background: var(--color-accent-light);
+      color: var(--color-accent-dark);
+    }
+
+    .subject-card.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="KoreroAI home">
+        <span class="logo-mark">K</span>
+        <span class="logo-text">KoreroAI</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="subjects.html" class="active" aria-current="page">Subjects</a>
+        <a href="tutor.html">AI Tutor</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="pricing.html" class="btn btn-primary nav-cta">Get Started Free</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="subjects-hero container">
+      <h1>Subjects</h1>
+      <p>Browse our full catalogue of 30+ subjects across Years 9 to 13. Every subject is aligned with the NZ Curriculum and NCEA achievement standards.</p>
+    </section>
+
+    <div class="container">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All Subjects</button>
+        <button class="filter-tab" data-filter="junior">Year 9-10</button>
+        <button class="filter-tab" data-filter="l1">NCEA Level 1</button>
+        <button class="filter-tab" data-filter="l2">NCEA Level 2</button>
+        <button class="filter-tab" data-filter="l3">NCEA Level 3</button>
+      </div>
+    </div>
+
+    <section class="subject-catalogue container">
+      <!-- ENGLISH & LANGUAGES -->
+      <div class="subject-category">
+        <h3 class="category-title">English & Languages</h3>
+        <div class="grid-3">
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">📖</div>
+            <h4>English</h4>
+            <p>Reading, writing, and critical analysis of texts. Covers creative writing, formal essays, and close reading skills.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-free">Free</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🗣️</div>
+            <h4>Te Reo Māori</h4>
+            <p>Learn and develop proficiency in te reo Māori. Covers listening, speaking, reading, and writing.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🇫🇷</div>
+            <h4>French</h4>
+            <p>Develop French language skills across listening, reading, writing, and spoken interaction.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🇯🇵</div>
+            <h4>Japanese</h4>
+            <p>Build Japanese language proficiency including hiragana, katakana, kanji, and conversation.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🇪🇸</div>
+            <h4>Spanish</h4>
+            <p>Develop Spanish language skills through real-world contexts and cultural understanding.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🇼🇸</div>
+            <h4>Samoan</h4>
+            <p>Strengthen Samoan language skills with a focus on aganuu (culture) and communication.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATHEMATICS -->
+      <div class="subject-category">
+        <h3 class="category-title">Mathematics</h3>
+        <div class="grid-3">
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">📐</div>
+            <h4>Mathematics</h4>
+            <p>Number, algebra, geometry, measurement, and statistics. Core maths for all year levels.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-free">Free</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">📊</div>
+            <h4>Statistics</h4>
+            <p>Data analysis, probability, statistical inference, and experimental design.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l2 l3">
+            <div class="subject-icon">📈</div>
+            <h4>Calculus</h4>
+            <p>Differentiation, integration, complex numbers, and mathematical modelling.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 12-13</span>
+              <span class="badge badge-ultra">Ultra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCIENCES -->
+      <div class="subject-category">
+        <h3 class="category-title">Sciences</h3>
+        <div class="grid-3">
+          <div class="card subject-card" data-years="junior">
+            <div class="subject-icon">🔬</div>
+            <h4>Science (General)</h4>
+            <p>Introduction to biology, chemistry, physics, and earth science. Foundation for specialist sciences.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-10</span>
+              <span class="badge badge-free">Free</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">🧬</div>
+            <h4>Biology</h4>
+            <p>Cell biology, genetics, evolution, ecology, and human body systems.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">⚗️</div>
+            <h4>Chemistry</h4>
+            <p>Atomic structure, bonding, reactions, organic chemistry, and quantitative analysis.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">🔭</div>
+            <h4>Physics</h4>
+            <p>Mechanics, waves, electricity, magnetism, nuclear physics, and modern physics.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">🌋</div>
+            <h4>Earth & Space Science</h4>
+            <p>Geological processes, weather systems, astronomy, and environmental science.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-ultra">Ultra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCIAL SCIENCES -->
+      <div class="subject-category">
+        <h3 class="category-title">Social Sciences</h3>
+        <div class="grid-3">
+          <div class="card subject-card" data-years="junior">
+            <div class="subject-icon">🌐</div>
+            <h4>Social Studies</h4>
+            <p>Explore society, culture, identity, and how communities function. Foundation social science.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-10</span>
+              <span class="badge badge-free">Free</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">📜</div>
+            <h4>History</h4>
+            <p>New Zealand and world history. Analyse causes, consequences, and significance of historical events.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">🌍</div>
+            <h4>Geography</h4>
+            <p>Natural and cultural environments, sustainability, spatial analysis, and geographic research.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">💰</div>
+            <h4>Economics</h4>
+            <p>Markets, government policy, trade, macroeconomics, and microeconomic decision-making.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">🏛️</div>
+            <h4>Classical Studies</h4>
+            <p>Ancient Greece and Rome — art, architecture, literature, politics, and philosophy.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-ultra">Ultra</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l2 l3">
+            <div class="subject-icon">🧠</div>
+            <h4>Psychology</h4>
+            <p>Human behaviour, cognition, social psychology, and research methods.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 12-13</span>
+              <span class="badge badge-ultra">Ultra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMERCE -->
+      <div class="subject-category">
+        <h3 class="category-title">Commerce</h3>
+        <div class="grid-3">
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">📒</div>
+            <h4>Accounting</h4>
+            <p>Financial statements, analysis, decision-making, and management accounting.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">💼</div>
+            <h4>Business Studies</h4>
+            <p>Business planning, marketing, operations, human resources, and entrepreneurship.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">🌾</div>
+            <h4>Agribusiness</h4>
+            <p>Primary industry management, sustainability, and agricultural economics.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-ultra">Ultra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECHNOLOGY -->
+      <div class="subject-category">
+        <h3 class="category-title">Technology</h3>
+        <div class="grid-3">
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">💻</div>
+            <h4>Digital Technologies</h4>
+            <p>Programming, computational thinking, digital media, and computer science fundamentals.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">✏️</div>
+            <h4>Design & Visual Communication</h4>
+            <p>Technical drawing, spatial design, product design, and visual communication.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🔧</div>
+            <h4>Hard Materials Technology</h4>
+            <p>Working with wood, metal, and plastics. Design, construction, and material properties.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-ultra">Ultra</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🍳</div>
+            <h4>Food Technology</h4>
+            <p>Food science, nutrition, safety, and product development.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-ultra">Ultra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE ARTS -->
+      <div class="subject-category">
+        <h3 class="category-title">The Arts</h3>
+        <div class="grid-3">
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🎨</div>
+            <h4>Visual Arts</h4>
+            <p>Painting, sculpture, printmaking, photography, and design. Develop artistic practice.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🎵</div>
+            <h4>Music</h4>
+            <p>Performance, composition, music theory, and music studies across genres and traditions.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🎭</div>
+            <h4>Drama</h4>
+            <p>Performance, devising, theatre history, and dramatic techniques.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-ultra">Ultra</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">💃</div>
+            <h4>Dance</h4>
+            <p>Choreography, performance, dance history, and movement analysis.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-ultra">Ultra</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l1 l2 l3">
+            <div class="subject-icon">🎬</div>
+            <h4>Media Studies</h4>
+            <p>Film, media production, critical analysis of media texts, and media issues.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 11-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="l2 l3">
+            <div class="subject-icon">🖼️</div>
+            <h4>Art History</h4>
+            <p>Visual culture, art movements, and critical analysis of artworks across periods.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 12-13</span>
+              <span class="badge badge-ultra">Ultra</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEALTH & PE -->
+      <div class="subject-category">
+        <h3 class="category-title">Health & Physical Education</h3>
+        <div class="grid-3">
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">❤️</div>
+            <h4>Health Education</h4>
+            <p>Hauora (wellbeing), relationships, identity, drugs and alcohol, and community health.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Free/Pro</span>
+            </div>
+          </div>
+          <div class="card subject-card" data-years="junior l1 l2 l3">
+            <div class="subject-icon">🏃</div>
+            <h4>Physical Education</h4>
+            <p>Movement, sport science, leadership, and sociocultural perspectives on physical activity.</p>
+            <div class="subject-meta">
+              <span class="year-levels">Years 9-13</span>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="KoreroAI home">
+            <span class="logo-mark">K</span>
+            <span class="logo-text">KoreroAI</span>
+          </a>
+          <p>AI-powered tutoring for New Zealand students. Aligned with NCEA and the NZ Curriculum.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <a href="subjects.html">Subjects</a>
+          <a href="tutor.html">AI Tutor</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html#do-not-sell">Do Not Sell My Info</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 KoreroAI Ltd. All rights reserved. Registered in New Zealand.</p>
+        <p class="ai-disclaimer">AI-generated content is for educational guidance only. Always verify with your teacher or official NZQA resources.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent" aria-hidden="true">
+    <div class="cookie-banner-content">
+      <p>We use cookies to improve your experience. Essential cookies are always active. You can choose to accept or reject optional cookies.</p>
+      <div class="cookie-banner-actions">
+        <button class="btn btn-primary btn-sm" id="cookie-accept">Accept All</button>
+        <button class="btn btn-secondary btn-sm" id="cookie-reject">Reject Optional</button>
+        <button class="btn btn-sm" id="cookie-customize">Customize</button>
+      </div>
+      <div class="cookie-customize-panel" id="cookie-customize-panel" hidden>
+        <label class="cookie-toggle">
+          <input type="checkbox" checked disabled> Essential (always active)
+        </label>
+        <label class="cookie-toggle">
+          <input type="checkbox" id="cookie-analytics"> Analytics
+        </label>
+        <label class="cookie-toggle">
+          <input type="checkbox" id="cookie-marketing"> Marketing
+        </label>
+        <button class="btn btn-primary btn-sm" id="cookie-save">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/nav.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.filter-tab');
+      const cards = document.querySelectorAll('.subject-card');
+      const categories = document.querySelectorAll('.subject-category');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          // Update active tab
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          const filter = tab.dataset.filter;
+
+          // Filter cards
+          cards.forEach(card => {
+            if (filter === 'all' || card.dataset.years.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          // Hide empty categories
+          categories.forEach(category => {
+            const visibleCards = category.querySelectorAll('.subject-card:not(.hidden)');
+            if (visibleCards.length === 0) {
+              category.style.display = 'none';
+            } else {
+              category.style.display = 'block';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

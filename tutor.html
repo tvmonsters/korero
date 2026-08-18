@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Tutor — KoreroAI</title>
+  <meta name="description" content="Chat with your KoreroAI tutor for personalized NCEA and junior school learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/tutor.css">
+  <link rel="stylesheet" href="css/cookie-banner.css">
+  <style>
+    .chat-title {
+      font-size: 1.25rem !important;
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="nav" role="banner">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="KoreroAI home">
+      <span class="logo-mark">K</span>
+      <span class="logo-text">KoreroAI</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="tutor.html" class="active">AI Tutor</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="pricing.html" class="btn btn-primary nav-cta">Get Started Free</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span class="hamburger"></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="tutor-layout" id="main-content">
+    <!-- SIDEBAR -->
+    <aside class="tutor-sidebar" id="tutor-sidebar">
+      <button class="sidebar-toggle-mobile btn btn-sm btn-secondary" id="sidebar-toggle" aria-label="Toggle subject sidebar">
+        ☰ Subjects
+      </button>
+      <div class="sidebar-content">
+        <div class="sidebar-section">
+          <h4>Year Level</h4>
+          <select class="form-input" id="year-select" aria-label="Select year level">
+            <option value="9">Year 9</option>
+            <option value="10">Year 10</option>
+            <option value="11">Year 11 (NCEA L1)</option>
+            <option value="12">Year 12 (NCEA L2)</option>
+            <option value="13">Year 13 (NCEA L3)</option>
+          </select>
+        </div>
+        <div class="sidebar-section">
+          <h4>Choose Subject</h4>
+          <!-- Subject buttons grouped by area -->
+          <div class="subject-group">
+            <p class="subject-group-label">Core</p>
+            <button class="subject-select-btn active" data-subject="mathematics">📐 Mathematics</button>
+            <button class="subject-select-btn" data-subject="english">📖 English</button>
+            <button class="subject-select-btn" data-subject="science">🔬 Science</button>
+          </div>
+          <div class="subject-group">
+            <p class="subject-group-label">Sciences</p>
+            <button class="subject-select-btn" data-subject="biology">🧬 Biology</button>
+            <button class="subject-select-btn" data-subject="chemistry">⚗️ Chemistry</button>
+            <button class="subject-select-btn" data-subject="physics">🔭 Physics</button>
+          </div>
+          <div class="subject-group">
+            <p class="subject-group-label">Social Sciences</p>
+            <button class="subject-select-btn" data-subject="history">📜 History</button>
+            <button class="subject-select-btn" data-subject="geography">🌍 Geography</button>
+            <button class="subject-select-btn" data-subject="economics">💰 Economics</button>
+          </div>
+          <div class="subject-group">
+            <p class="subject-group-label">Other</p>
+            <button class="subject-select-btn" data-subject="te-reo">🗣️ Te Reo Māori</button>
+            <button class="subject-select-btn" data-subject="digital-tech">💻 Digital Tech</button>
+            <button class="subject-select-btn" data-subject="accounting">📒 Accounting</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CHAT AREA -->
+    <div class="chat-area">
+      <div class="chat-header">
+        <h1 class="chat-title">AI Tutor</h1>
+        <p class="chat-subtitle" id="chat-subtitle">Mathematics — Year 9</p>
+      </div>
+
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Chat messages">
+        <!-- Welcome message -->
+        <div class="message message-ai">
+          <p>Kia ora! 👋 I'm your KoreroAI tutor. I'm here to help you with <strong>Mathematics</strong> for <strong>Year 9</strong>.</p>
+          <p>Ask me anything — whether it's algebra, geometry, statistics, or any other topic. I'll explain it step by step.</p>
+          <div class="suggested-questions" id="suggested-questions">
+            <button class="suggestion-chip" data-question="How do I solve linear equations?">How do I solve linear equations?</button>
+            <button class="suggestion-chip" data-question="What is the Pythagorean theorem?">What is the Pythagorean theorem?</button>
+            <button class="suggestion-chip" data-question="Explain how fractions work">Explain how fractions work</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-counter" id="question-counter">
+        Free plan: <strong>5 of 5</strong> questions remaining today
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-input-wrapper">
+          <label for="chat-input" class="visually-hidden">Type your question</label>
+          <textarea class="chat-input" id="chat-input" placeholder="Type your question here..." rows="1" aria-label="Type your question"></textarea>
+          <button class="btn btn-primary chat-send-btn" id="chat-send" aria-label="Send message">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" aria-label="KoreroAI home">
+          <span class="logo-mark">K</span>
+          <span class="logo-text">KoreroAI</span>
+        </a>
+        <p>AI-powered tutoring for New Zealand students. Aligned with NCEA and the NZ Curriculum.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Platform</h4>
+        <a href="subjects.html">Subjects</a>
+        <a href="tutor.html">AI Tutor</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html#do-not-sell">Do Not Sell My Info</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 KoreroAI Ltd. All rights reserved. Registered in New Zealand.</p>
+      <p class="ai-disclaimer">AI-generated content is for educational guidance only. Always verify with your teacher or official NZQA resources.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent" aria-hidden="true">
+  <div class="cookie-banner-content">
+    <p>We use cookies to improve your experience. Essential cookies are always active. You can choose to accept or reject optional cookies.</p>
+    <div class="cookie-banner-actions">
+      <button class="btn btn-primary btn-sm" id="cookie-accept">Accept All</button>
+      <button class="btn btn-secondary btn-sm" id="cookie-reject">Reject Optional</button>
+      <button class="btn btn-sm" id="cookie-customize">Customize</button>
+    </div>
+    <div class="cookie-customize-panel" id="cookie-customize-panel" hidden>
+      <label class="cookie-toggle">
+        <input type="checkbox" checked disabled> Essential (always active)
+      </label>
+      <label class="cookie-toggle">
+        <input type="checkbox" id="cookie-analytics"> Analytics
+      </label>
+      <label class="cookie-toggle">
+        <input type="checkbox" id="cookie-marketing"> Marketing
+      </label>
+      <button class="btn btn-primary btn-sm" id="cookie-save">Save Preferences</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/nav.js"></script>
+<script src="js/cookie-consent.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/tutor-chat.js"></script>
+</body>
+</html>

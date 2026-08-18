@@ -1,0 +1,143 @@
+/* pricing.css */
+.pricing-hero {
+  text-align: center;
+  padding: var(--space-3xl) 0;
+  background-color: var(--color-primary-light);
+}
+
+.billing-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin: var(--space-xl) 0;
+}
+
+.toggle-switch {
+  width: 56px;
+  height: 28px;
+  border-radius: 14px;
+  background-color: var(--color-border);
+  position: relative;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s;
+}
+
+.toggle-switch.active {
+  background-color: var(--color-primary);
+}
+
+.toggle-knob {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: white;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.3s;
+}
+
+.toggle-switch.active .toggle-knob {
+  transform: translateX(28px);
+}
+
+.pricing-cards {
+  margin-bottom: var(--space-4xl);
+}
+
+.pricing-card {
+  text-align: center;
+}
+
+.pricing-card.featured {
+  border: 2px solid var(--color-primary);
+  transform: scale(1.03);
+  box-shadow: var(--shadow-lg);
+}
+
+.price {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin: var(--space-md) 0 0;
+}
+
+.price-period {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.pricing-features {
+  list-style: none;
+  text-align: left;
+  padding: 0;
+  margin: var(--space-lg) 0;
+}
+
+.pricing-features li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-secondary);
+}
+
+.pricing-features li.included::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-success);
+  font-weight: bold;
+}
+
+.pricing-features li.excluded::before {
+  content: '×';
+  position: absolute;
+  left: 0;
+  color: var(--color-text-light);
+  font-weight: bold;
+}
+
+.faq-section {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-md) 0;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  color: var(--color-text);
+  padding: var(--space-sm) 0;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 500px;
+}
+
+.faq-icon {
+  transition: transform 0.3s;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(180deg);
+}

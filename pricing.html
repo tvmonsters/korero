@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — KoreroAI</title>
+  <meta name="description" content="Simple, transparent pricing for AI tutoring. Start free, upgrade when you're ready.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/pricing.css">
+  <link rel="stylesheet" href="css/cookie-banner.css">
+  <style>
+    .pricing-hero {
+      text-align: center;
+      padding: var(--space-4xl) 0 var(--space-2xl);
+    }
+    .pricing-hero h1 {
+      margin-bottom: var(--space-md);
+    }
+    .pricing-hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--color-text-secondary);
+      font-size: 1.125rem;
+    }
+
+    .billing-toggle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-4xl);
+    }
+    .toggle-label {
+      font-weight: 500;
+      color: var(--color-text);
+    }
+    .toggle-switch-wrapper {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 32px;
+    }
+    .toggle-switch {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--color-border);
+      transition: .4s;
+      border-radius: 32px;
+    }
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    .toggle-switch:checked + .toggle-slider {
+      background-color: var(--color-primary);
+    }
+    .toggle-switch:focus-visible + .toggle-slider {
+      outline: 2px solid var(--color-primary-dark);
+      outline-offset: 2px;
+    }
+    .toggle-switch:checked + .toggle-slider:before {
+      transform: translateX(28px);
+    }
+    .save-badge {
+      background: var(--color-accent-light);
+      color: var(--color-accent-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+      margin-left: var(--space-xs);
+    }
+
+    .pricing-cards {
+      align-items: stretch;
+      margin-bottom: var(--space-4xl);
+    }
+    .pricing-card {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding: var(--space-2xl);
+    }
+    .pricing-card.card-featured {
+      border: 2px solid var(--color-primary);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-8px);
+    }
+    .card-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.25rem 1rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-free {
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-secondary);
+    }
+    .badge-pro {
+      background: var(--color-primary);
+      color: white;
+    }
+    .badge-ultra {
+      background: var(--color-accent);
+      color: var(--color-text);
+    }
+    .pricing-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: var(--space-sm);
+    }
+    .pricing-card .price-container {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: var(--space-sm);
+    }
+    .pricing-card .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      font-family: var(--font-heading);
+      letter-spacing: -0.025em;
+    }
+    .pricing-card .price-period {
+      color: var(--color-text-secondary);
+      margin-left: var(--space-xs);
+    }
+    .pricing-card > p {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-lg);
+      min-height: 3em;
+    }
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-2xl) 0;
+      flex-grow: 1;
+    }
+    .pricing-features li {
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      color: var(--color-text);
+    }
+    .feature-yes { color: var(--color-success); font-weight: bold; }
+    .feature-no { color: var(--color-text-light); }
+    .pricing-features li.unavailable {
+      color: var(--color-text-light);
+    }
+    .pricing-card .btn {
+      width: 100%;
+    }
+
+    .faq-section {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-section h2 {
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--color-border);
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: var(--space-md) 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--color-text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-question:hover {
+      color: var(--color-primary);
+    }
+    .faq-question::after {
+      content: '+';
+      font-size: 1.5rem;
+      font-weight: 400;
+      transition: transform 0.3s ease;
+    }
+    .faq-question[aria-expanded="true"]::after {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-answer p {
+      padding-bottom: var(--space-md);
+      color: var(--color-text-secondary);
+    }
+    .faq-item.active .faq-answer {
+      max-height: 200px; /* arbitrary large enough height */
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="KoreroAI home">
+        <span class="logo-mark">K</span>
+        <span class="logo-text">KoreroAI</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="tutor.html">AI Tutor</a>
+        <a href="pricing.html" class="active" aria-current="page">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="pricing.html" class="btn btn-primary nav-cta">Get Started Free</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="pricing-hero container">
+      <h1>Simple, Transparent Pricing</h1>
+      <p>Start free, upgrade when you're ready. No hidden fees, no lock-in contracts. Cancel anytime.</p>
+    </section>
+
+    <div class="billing-toggle container">
+      <span class="toggle-label" id="label-monthly">Monthly</span>
+      <label class="toggle-switch-wrapper">
+        <input type="checkbox" class="toggle-switch" id="billing-toggle" aria-labelledby="label-monthly label-yearly">
+        <span class="toggle-slider"></span>
+      </label>
+      <span class="toggle-label" id="label-yearly">Yearly <span class="save-badge">Save 17%</span></span>
+    </div>
+
+    <section class="pricing-cards container grid-3">
+      <!-- Card 1: FREE -->
+      <div class="card pricing-card">
+        <span class="card-badge badge-free">Free Forever</span>
+        <h3>Starter</h3>
+        <div class="price-container">
+          <span class="price">$0</span>
+          <span class="price-period">/month</span>
+        </div>
+        <p>Get started with the basics. Perfect for trying out AI tutoring.</p>
+        <ul class="pricing-features">
+          <li><span class="feature-yes">✓</span> 5 AI tutor questions per day</li>
+          <li><span class="feature-yes">✓</span> 3 subjects (English, Maths, Science)</li>
+          <li><span class="feature-yes">✓</span> Years 9-10 content</li>
+          <li><span class="feature-yes">✓</span> Community support</li>
+          <li class="unavailable"><span class="feature-no">✗</span> Practice quizzes</li>
+          <li class="unavailable"><span class="feature-no">✗</span> NCEA exam prep</li>
+          <li class="unavailable"><span class="feature-no">✗</span> Progress tracking</li>
+          <li class="unavailable"><span class="feature-no">✗</span> Offline study guides</li>
+        </ul>
+        <a href="tutor.html" class="btn btn-secondary btn-lg">Start Free</a>
+      </div>
+
+      <!-- Card 2: PRO -->
+      <div class="card pricing-card card-featured">
+        <span class="card-badge badge-pro">Most Popular</span>
+        <h3>Pro</h3>
+        <div class="price-container">
+          <span class="price" data-monthly="$12.99" data-yearly="$10.83">$12.99</span>
+          <span class="price-period" data-monthly="/month" data-yearly="/month, billed yearly">/month</span>
+        </div>
+        <p>Unlock every subject and unlimited questions. The most popular choice.</p>
+        <ul class="pricing-features">
+          <li><span class="feature-yes">✓</span> Unlimited AI tutor questions</li>
+          <li><span class="feature-yes">✓</span> All 30+ subjects</li>
+          <li><span class="feature-yes">✓</span> Years 9-13 & NCEA L1-L3</li>
+          <li><span class="feature-yes">✓</span> Practice quizzes</li>
+          <li><span class="feature-yes">✓</span> Basic NCEA exam prep</li>
+          <li><span class="feature-yes">✓</span> Email support</li>
+          <li class="unavailable"><span class="feature-no">✗</span> Progress tracking</li>
+          <li class="unavailable"><span class="feature-no">✗</span> Offline study guides</li>
+        </ul>
+        <a href="#" class="btn btn-primary btn-lg">Upgrade to Pro</a>
+      </div>
+
+      <!-- Card 3: ULTRA -->
+      <div class="card pricing-card">
+        <span class="card-badge badge-ultra">Best Value</span>
+        <h3>Ultra</h3>
+        <div class="price-container">
+          <span class="price" data-monthly="$24.99" data-yearly="$20.83">$24.99</span>
+          <span class="price-period" data-monthly="/month" data-yearly="/month, billed yearly">/month</span>
+        </div>
+        <p>The complete package. Everything you need to ace NCEA.</p>
+        <ul class="pricing-features">
+          <li><span class="feature-yes">✓</span> Unlimited AI tutor questions (priority responses)</li>
+          <li><span class="feature-yes">✓</span> All 30+ subjects</li>
+          <li><span class="feature-yes">✓</span> Years 9-13 & NCEA L1-L3</li>
+          <li><span class="feature-yes">✓</span> Practice quizzes</li>
+          <li><span class="feature-yes">✓</span> Full mock exams & exam prep</li>
+          <li><span class="feature-yes">✓</span> Progress tracking & analytics</li>
+          <li><span class="feature-yes">✓</span> Offline study guides (PDF export)</li>
+          <li><span class="feature-yes">✓</span> Priority email + chat support</li>
+        </ul>
+        <a href="#" class="btn btn-accent btn-lg">Go Ultra</a>
+      </div>
+    </section>
+
+    <section class="faq-section section container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Can I change plans at any time?</button>
+          <div class="faq-answer">
+            <p>Yes! You can upgrade, downgrade, or cancel your plan at any time. If you upgrade, you'll get immediate access to the new features. If you downgrade, your current plan features will remain active until the end of your billing period.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Is there really no catch with the free plan?</button>
+          <div class="faq-answer">
+            <p>No catch. The free plan gives you 5 AI tutor questions per day across English, Mathematics, and General Science for Years 9-10. It's a great way to try KoreroAI before committing.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">What payment methods do you accept?</button>
+          <div class="faq-answer">
+            <p>We accept Visa, Mastercard, and American Express. All payments are processed securely. We also accept payment via internet banking for yearly plans.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Do you offer school or group discounts?</button>
+          <div class="faq-answer">
+            <p>Yes! We offer discounted rates for schools and groups of 10 or more students. Contact us at hello@koreroai.co.nz for a custom quote.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">What if the AI gives a wrong answer?</button>
+          <div class="faq-answer">
+            <p>While our AI is trained on NZ curriculum content, it's not perfect. We always recommend verifying important information with your teacher or official NZQA resources. You can report incorrect answers using the feedback button in the tutor interface.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Can parents monitor their child's usage?</button>
+          <div class="faq-answer">
+            <p>Ultra plan subscribers get access to progress tracking and analytics, which parents can review. We're working on a dedicated parent dashboard for a future update.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="KoreroAI home">
+            <span class="logo-mark">K</span>
+            <span class="logo-text">KoreroAI</span>
+          </a>
+          <p>AI-powered tutoring for New Zealand students. Aligned with NCEA and the NZ Curriculum.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <a href="subjects.html">Subjects</a>
+          <a href="tutor.html">AI Tutor</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html#do-not-sell">Do Not Sell My Info</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 KoreroAI Ltd. All rights reserved. Registered in New Zealand.</p>
+        <p class="ai-disclaimer">AI-generated content is for educational guidance only. Always verify with your teacher or official NZQA resources.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent" aria-hidden="true">
+    <div class="cookie-banner-content">
+      <p>We use cookies to improve your experience. Essential cookies are always active. You can choose to accept or reject optional cookies.</p>
+      <div class="cookie-banner-actions">
+        <button class="btn btn-primary btn-sm" id="cookie-accept">Accept All</button>
+        <button class="btn btn-secondary btn-sm" id="cookie-reject">Reject Optional</button>
+        <button class="btn btn-sm" id="cookie-customize">Customize</button>
+      </div>
+      <div class="cookie-customize-panel" id="cookie-customize-panel" hidden>
+        <label class="cookie-toggle">
+          <input type="checkbox" checked disabled> Essential (always active)
+        </label>
+        <label class="cookie-toggle">
+          <input type="checkbox" id="cookie-analytics"> Analytics
+        </label>
+        <label class="cookie-toggle">
+          <input type="checkbox" id="cookie-marketing"> Marketing
+        </label>
+        <button class="btn btn-primary btn-sm" id="cookie-save">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/nav.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Billing Toggle Logic
+      const billingToggle = document.getElementById('billing-toggle');
+      const prices = document.querySelectorAll('.price[data-monthly]');
+      const periods = document.querySelectorAll('.price-period[data-monthly]');
+
+      billingToggle.addEventListener('change', (e) => {
+        const isYearly = e.target.checked;
+        
+        prices.forEach(price => {
+          price.textContent = isYearly ? price.dataset.yearly : price.dataset.monthly;
+        });
+        
+        periods.forEach(period => {
+          period.textContent = isYearly ? period.dataset.yearly : period.dataset.monthly;
+        });
+      });
+
+      // FAQ Accordion Logic
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+          const item = question.closest('.faq-item');
+          const isExpanded = question.getAttribute('aria-expanded') === 'true';
+          
+          // Close all other items
+          document.querySelectorAll('.faq-item').forEach(otherItem => {
+            if (otherItem !== item) {
+              otherItem.classList.remove('active');
+              otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            }
+          });
+          
+          // Toggle current item
+          if (isExpanded) {
+            item.classList.remove('active');
+            question.setAttribute('aria-expanded', 'false');
+          } else {
+            item.classList.add('active');
+            question.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

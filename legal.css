@@ -1,0 +1,60 @@
+/* legal.css */
+.legal-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-xl);
+}
+
+.legal-page h1 {
+  margin-bottom: var(--space-lg);
+}
+
+.legal-page h2 {
+  margin-top: var(--space-2xl);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.legal-page h3 {
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.legal-page p,
+.legal-page li {
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+.legal-page p {
+  margin-bottom: var(--space-md);
+}
+
+.legal-page ul {
+  padding-left: var(--space-xl);
+  margin: var(--space-md) 0;
+}
+
+.legal-updated {
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+  font-style: italic;
+  display: block;
+  margin-bottom: var(--space-xl);
+}
+
+.legal-highlight {
+  background-color: var(--color-accent-light);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--color-accent);
+  margin: var(--space-lg) 0;
+}
+
+.legal-contact {
+  background-color: var(--color-bg-alt);
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  margin: var(--space-lg) 0;
+}
